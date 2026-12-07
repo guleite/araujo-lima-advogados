@@ -13,7 +13,7 @@
   const FORMAS = {
     qtl: '100% 0 0 0', qtr: '0 100% 0 0', qbr: '0 0 100% 0', qbl: '0 0 0 100%',
     leafa: '100% 0 100% 0', leafb: '0 100% 0 100%',
-    circ: '100% 100% 100% 100%', arch: '100% 100% 0 0', sq: '0 0 0 0'
+    circ: '100% 100% 100% 100%', sq: '0 0 0 0'
   };
 
   /* ---------------- Índices de atraso ---------------- */
@@ -598,19 +598,39 @@
   }
 
   /* ---------------- Método ---------------- */
-  const passos = $$('.passo');
-  const mForma = $('#metodo-forma');
-  const mNum = $('#metodo-num');
-  const ioPasso = new IntersectionObserver(ents => {
-    ents.forEach(e => {
-      if (!e.isIntersecting) return;
-      const n = e.target.dataset.passo;
-      passos.forEach(p => p.classList.toggle('is-on', p === e.target));
-      mForma.dataset.passo = n;
-      mNum.textContent = n;
-    });
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  passos.forEach(p => ioPasso.observe(p));
+  const listaPassos = $('#passos');
+  if (listaPassos) {
+    const passos = $$('.passo', listaPassos);
+    const ioPasso = new IntersectionObserver(ents => {
+      ents.forEach(e => {
+        if (!e.isIntersecting) return;
+        const p = e.target;
+        p.classList.add('is-in');
+        setTimeout(() => p.classList.add('is-pronto'), 1800);
+        ioPasso.unobserve(p);
+      });
+    }, { threshold: 0.3 });
+    passos.forEach(p => ioPasso.observe(p));
+
+    /* Os módulos giram devagar enquanto a seção passa pela tela */
+    if (!reduz) {
+      const formasM = $$('.passo__forma', listaPassos);
+      let pedido = false;
+      const girar = () => {
+        pedido = false;
+        const rl = listaPassos.getBoundingClientRect();
+        if (rl.bottom < -200 || rl.top > innerHeight + 200) return;
+        /* Por ladrilho: -1 entrando, 0 no centro da tela, 1 saindo; o cubo deixa as formas retas na leitura */
+        formasM.forEach((f, i) => {
+          const r = f.parentElement.getBoundingClientRect();
+          const g = Math.min(1, Math.max(-1, ((r.top + r.height / 2) - innerHeight / 2) / -(innerHeight / 2 + r.height / 2)));
+          f.style.setProperty('--giro', ((i % 2 ? -1 : 1) * g * g * g * 90).toFixed(1));
+        });
+      };
+      addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(girar); } }, { passive: true });
+      girar();
+    }
+  }
 
   /* ---------------- Trilho arrastável ---------------- */
   const trilho = $('#trilho');
@@ -659,12 +679,17 @@
   const caixaModal = $('.modal__caixa', modal);
   const form = $('#form-wpp');
   const sucesso = $('#sucesso');
-  const marcadores = $$('.mp', modal);
+  const nos = $$('.no-l', modal);
   const etapaTxt = $('#modal-etapa');
+  const PERGUNTAS = ['perfil', 'area', 'momento'];
   let etapa = 1;
   let extra = {};
   let focoModal = null;
   let toqueOpcao = 0;
+
+  const marcada = nome => !!form.querySelector(`input[name="${nome}"]:checked`);
+  /* Só deixa pular para frente se as perguntas anteriores já foram respondidas */
+  const podeIr = k => PERGUNTAS.slice(0, k - 1).every(marcada);
 
   const irEtapa = (n, volta = false) => {
     etapa = n;
@@ -674,9 +699,12 @@
       fs.classList.toggle('is-on', on);
       fs.classList.toggle('is-volta', on && volta);
     });
-    marcadores.forEach((m, i) => {
-      m.classList.toggle('is-on', i === n - 1);
-      m.classList.toggle('is-feito', i < n - 1);
+    nos.forEach((no, i) => {
+      const k = i + 1;
+      no.classList.toggle('is-atual', k === n);
+      no.classList.toggle('is-feito', k < n);
+      const b = $('button', no);
+      if (b) b.disabled = k === n || !(k < n || podeIr(k));
     });
     etapaTxt.textContent = `Pergunta ${n} de 4`;
     $$('.erro', form).forEach(e => e.classList.remove('is-visivel'));
@@ -690,6 +718,38 @@
   };
 
   const campos = form.elements;
+
+  /* Linha do tempo: cada resposta aparece ao lado e o marco leva de volta à pergunta */
+  const rotulo = nome => {
+    const r = form.querySelector(`input[name="${nome}"]:checked`);
+    return r ? r.nextElementSibling.textContent.trim() : '';
+  };
+  const mostrar = (nome, txt) => {
+    const el = $(`[data-resp="${nome}"]`, modal);
+    if (el.textContent === txt) return;
+    el.textContent = txt;
+    el.classList.toggle('is-novo', false);
+    void el.offsetWidth;
+    el.classList.toggle('is-novo', !!txt);
+  };
+  const atualizarResp = () => {
+    PERGUNTAS.forEach(n => mostrar(n, rotulo(n)));
+    const primeiroNome = campos.nome.value.trim().split(/\s+/)[0] || '';
+    mostrar('contato', [primeiroNome, campos.fone.value.trim()].filter(Boolean).join(' · '));
+    if (!form.hidden) nos.forEach((no, i) => {
+      const b = $('button', no);
+      if (b) b.disabled = i + 1 === etapa || !(i + 1 < etapa || podeIr(i + 1));
+    });
+  };
+  $$('button[data-ir]', modal).forEach(b => b.addEventListener('click', () => {
+    const k = Number(b.dataset.ir);
+    if (k === etapa || form.hidden || !podeIr(k)) return;
+    irEtapa(k, k < etapa);
+    focarEtapa();
+  }));
+  form.addEventListener('change', atualizarResp);
+  campos.nome.addEventListener('input', atualizarResp);
+
   const validar = n => {
     if (n <= 3) {
       const nome = ['perfil', 'area', 'momento'][n - 1];
@@ -736,6 +796,7 @@
       v = `(${d.slice(0, 2)}) ${d.slice(2, corte)}-${d.slice(corte)}`;
     }
     e.target.value = v;
+    atualizarResp();
   });
 
   const escolhido = nome => {
@@ -768,7 +829,12 @@
     $('#sucesso-wpp').href = link;
     const primeiro = v('nome').split(/\s+/)[0];
     $('#sucesso-titulo').textContent = primeiro ? `Tudo certo, ${primeiro}!` : 'Tudo certo!';
-    marcadores.forEach(m => { m.classList.remove('is-on'); m.classList.add('is-feito'); });
+    nos.forEach(no => {
+      no.classList.remove('is-atual');
+      no.classList.add('is-feito');
+      const b = $('button', no);
+      if (b) b.disabled = true;
+    });
     etapaTxt.textContent = 'Formulário concluído';
     form.hidden = true;
     sucesso.hidden = false;
@@ -783,6 +849,7 @@
     sucesso.hidden = true;
     form.hidden = false;
     irEtapa(1);
+    atualizarResp();
   };
   $('#sucesso-refazer').addEventListener('click', () => { refazer(); focarEtapa(); });
 
@@ -801,6 +868,7 @@
       if (r) { r.checked = true; inicio = 2; }
     }
     irEtapa(inicio);
+    atualizarResp();
     modal.hidden = false;
     document.body.classList.add('trava');
     requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('is-aberto')));

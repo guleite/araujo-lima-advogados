@@ -90,12 +90,12 @@
     </div>
 
     <div class="mosaico" id="mosaico" aria-hidden="true">
-      <div class="peca peca--stf" data-formas="qtr,arch,qbl,leafb"><div class="peca__f" style="--img:url('https://www.araujo-lima.com/assets/site/stf-capa-pb.webp')"></div></div>
+      <div class="peca peca--stf" data-formas="qtr,leafa,qbl,leafb"><div class="peca__f" style="--img:url('https://www.araujo-lima.com/assets/site/stf-capa-pb.webp')"></div></div>
       <div class="peca" data-formas="circ,qbl,sq,circ"><div class="peca__f peca__f--ocre"></div></div>
-      <div class="peca" data-formas="leafa,arch,qtl,leafb"><div class="peca__f" style="--img:url('https://images.unsplash.com/photo-1598383851503-1b815038b048?auto=format&fit=crop&w=700&q=75')"></div></div>
+      <div class="peca" data-formas="leafa,circ,qtl,leafb"><div class="peca__f" style="--img:url('https://images.unsplash.com/photo-1598383851503-1b815038b048?auto=format&fit=crop&w=700&q=75')"></div></div>
       <div class="peca" data-formas="qbr,circ,qtl,sq"><div class="peca__f peca__f--verde"></div></div>
-      <div class="peca" data-formas="circ,leafb,arch,qbr"><div class="peca__f" style="--img:url('https://images.unsplash.com/photo-1598986347094-3857f4505fff?auto=format&fit=crop&w=700&q=75')"></div></div>
-      <div class="peca" data-formas="arch,qtr,circ,leafa"><div class="peca__f peca__f--salvia"></div></div>
+      <div class="peca" data-formas="circ,leafb,qtl,qbr"><div class="peca__f" style="--img:url('https://images.unsplash.com/photo-1598986347094-3857f4505fff?auto=format&fit=crop&w=700&q=75')"></div></div>
+      <div class="peca" data-formas="qbl,qtr,circ,leafa"><div class="peca__f peca__f--salvia"></div></div>
     </div>
   </div>
 
@@ -195,11 +195,11 @@
 
       <button type="button" class="frente frente--mini" data-area="contratos" data-tags="prevenir"><span class="forma forma--s" aria-hidden="true"></span><span class="frente__nome">Contratos e Negociações</span></button>
       <button type="button" class="frente frente--mini" data-area="conflitos" data-tags="resolver"><span class="forma forma--f" aria-hidden="true"></span><span class="frente__nome">Conflitos Societários</span></button>
-      <button type="button" class="frente frente--mini" data-area="patrimonial" data-tags="prevenir"><span class="forma forma--a" aria-hidden="true"></span><span class="frente__nome">Planejamento Patrimonial e Sucessório</span></button>
+      <button type="button" class="frente frente--mini" data-area="patrimonial" data-tags="prevenir"><span class="forma forma--r" aria-hidden="true"></span><span class="frente__nome">Planejamento Patrimonial e Sucessório</span></button>
       <button type="button" class="frente frente--mini" data-area="imoveis" data-tags="prevenir resolver"><span class="forma forma--s" aria-hidden="true"></span><span class="frente__nome">Regularização de Imóveis</span></button>
       <button type="button" class="frente frente--mini" data-area="trabalhista" data-tags="prevenir resolver"><span class="forma forma--c" aria-hidden="true"></span><span class="frente__nome">Trabalhista Empresarial</span></button>
       <button type="button" class="frente frente--mini" data-area="agro" data-tags="prevenir resolver"><span class="forma forma--q" aria-hidden="true"></span><span class="frente__nome">Agronegócio e Direito Agrário</span></button>
-      <button type="button" class="frente frente--mini" data-area="falencias" data-tags="resolver"><span class="forma forma--a" aria-hidden="true"></span><span class="frente__nome">Falências e Recuperações Judiciais</span></button>
+      <button type="button" class="frente frente--mini" data-area="falencias" data-tags="resolver"><span class="forma forma--r" aria-hidden="true"></span><span class="frente__nome">Falências e Recuperações Judiciais</span></button>
       <button type="button" class="frente frente--mini frente--outro" data-abrir-form data-tags="prevenir resolver recorrer"><span class="forma forma--c" aria-hidden="true"></span><span class="frente__nome">Não achou o seu assunto? Conte para nós</span></button>
     </div>
   </div>
@@ -248,8 +248,8 @@
     <div class="diag__painel">
       <div class="diag__mosaico" id="diag-mosaico" aria-hidden="true">
         <span data-f="qtl"></span><span data-f="circ"></span><span data-f="leafa"></span>
-        <span data-f="arch"></span><span data-f="qbr"></span><span data-f="circ"></span>
-        <span data-f="leafb"></span><span data-f="qtr"></span><span data-f="arch"></span>
+        <span data-f="qbl"></span><span data-f="qbr"></span><span data-f="circ"></span>
+        <span data-f="leafb"></span><span data-f="qtr"></span><span data-f="leafa"></span>
       </div>
       <div class="diag__resultado" aria-live="polite">
         <p class="diag__conta"><strong id="diag-n">0</strong> de 9 sinais marcados</p>
@@ -295,39 +295,43 @@
 
 <!-- ============ MÉTODO ============ -->
 <section class="metodo" id="metodo">
-  <div class="wrap metodo__in">
-    <div class="metodo__fixo">
+  <div class="wrap">
+    <div class="cab metodo__cab">
       <h2 class="titulo" data-palavras>Estratégia antes de qualquer providência.</h2>
-      <p class="cab__texto">Antes de propor um processo, um recurso ou um acordo, entendemos o negócio. Assim funciona cada caso que aceitamos.</p>
-      <div class="metodo__palco" aria-hidden="true">
-        <div class="metodo__forma" id="metodo-forma" data-passo="1"></div>
-        <span class="metodo__num" id="metodo-num">1</span>
-      </div>
+      <p class="cab__texto">Antes de propor um processo, um recurso ou um acordo, entendemos o negócio. São quatro etapas, sempre na mesma ordem, em cada caso que aceitamos.</p>
     </div>
-    <ol class="passos">
-      <li class="passo is-on" data-passo="1">
-        <span class="passo__ico forma forma--c" aria-hidden="true"></span>
-        <span class="passo__n">Etapa 1</span>
-        <h3>Escuta</h3>
-        <p>Você conta o que está acontecendo, sem pressa e sem juridiquês. Primeiro entendemos a empresa, as pessoas e o que está em jogo.</p>
+    <ol class="passos" id="passos">
+      <li class="passo" style="--i:0">
+        <div class="passo__ladrilho passo__ladrilho--1" aria-hidden="true"><span class="passo__forma"></span></div>
+        <div class="passo__txt">
+          <span class="passo__n">1</span>
+          <h3>Escuta</h3>
+          <p>Você conta o que está acontecendo, sem pressa e sem juridiquês. Primeiro entendemos a empresa, as pessoas e o que está em jogo.</p>
+        </div>
       </li>
-      <li class="passo" data-passo="2">
-        <span class="passo__ico forma forma--q" aria-hidden="true"></span>
-        <span class="passo__n">Etapa 2</span>
-        <h3>Estudo</h3>
-        <p>Analisamos documentos, riscos e caminhos possíveis, inclusive os que não passam pelo Judiciário. Um caso que vai aos Tribunais Superiores é estudado desde a origem.</p>
+      <li class="passo" style="--i:1">
+        <div class="passo__ladrilho passo__ladrilho--2" aria-hidden="true"><span class="passo__forma"></span></div>
+        <div class="passo__txt">
+          <span class="passo__n">2</span>
+          <h3>Estudo</h3>
+          <p>Analisamos documentos, riscos e caminhos possíveis, inclusive os que não passam pelo Judiciário. Um caso que vai aos Tribunais Superiores é estudado desde a origem.</p>
+        </div>
       </li>
-      <li class="passo" data-passo="3">
-        <span class="passo__ico forma forma--f" aria-hidden="true"></span>
-        <span class="passo__n">Etapa 3</span>
-        <h3>Proposta</h3>
-        <p>Você recebe uma proposta por escrito, com estratégia, etapas e honorários definidos, e conversa com o sócio antes de decidir.</p>
+      <li class="passo" style="--i:2">
+        <div class="passo__ladrilho passo__ladrilho--3" aria-hidden="true"><span class="passo__forma"></span></div>
+        <div class="passo__txt">
+          <span class="passo__n">3</span>
+          <h3>Proposta</h3>
+          <p>Você recebe uma proposta por escrito, com estratégia, etapas e honorários definidos, e conversa com o sócio antes de decidir.</p>
+        </div>
       </li>
-      <li class="passo" data-passo="4">
-        <span class="passo__ico forma forma--a" aria-hidden="true"></span>
-        <span class="passo__n">Etapa 4</span>
-        <h3>Condução</h3>
-        <p>O sócio conduz o caso até o fim, com o mesmo empenho do primeiro dia, e mantém você informado a cada movimento relevante.</p>
+      <li class="passo" style="--i:3">
+        <div class="passo__ladrilho passo__ladrilho--4" aria-hidden="true"><span class="passo__forma"></span></div>
+        <div class="passo__txt">
+          <span class="passo__n">4</span>
+          <h3>Condução</h3>
+          <p>O sócio conduz o caso até o fim, com o mesmo empenho do primeiro dia, e mantém você informado a cada movimento relevante.</p>
+        </div>
       </li>
     </ol>
   </div>
@@ -454,7 +458,7 @@
         <li><span class="forma forma--q" aria-hidden="true"></span>Análise de viabilidade recursal</li>
         <li><span class="forma forma--c" aria-hidden="true"></span>Recursos, memoriais e sustentação oral</li>
         <li><span class="forma forma--f" aria-hidden="true"></span>Acompanhamento de pautas e julgamentos</li>
-        <li><span class="forma forma--a" aria-hidden="true"></span>Processos no CADE, na ANEEL, no Bacen e na Anvisa</li>
+        <li><span class="forma forma--r" aria-hidden="true"></span>Processos no CADE, na ANEEL, no Bacen e na Anvisa</li>
       </ul>
       <button class="btn btn--ocre" type="button" data-abrir-form data-perfil="Advogado(a) parceiro(a)">Propor uma parceria</button>
     </div>
@@ -478,7 +482,7 @@
       <span class="nota__pe">Instagram</span>
     </a>
     <a class="nota nota--papel" href="https://www.instagram.com/araujolimadvogados/" target="_blank" rel="noopener">
-      <span class="nota__deco" aria-hidden="true"><i class="forma forma--a"></i><i class="forma forma--f"></i></span>
+      <span class="nota__deco" aria-hidden="true"><i class="forma forma--r"></i><i class="forma forma--f"></i></span>
       <span class="nota__tema">Empresarial e societário</span>
       <strong>Todo conflito entre sócios começa antes da briga.</strong>
       <span class="nota__pe">Instagram</span>
@@ -496,7 +500,7 @@
       <span class="nota__pe">Instagram</span>
     </a>
     <a class="nota nota--escura" href="https://www.instagram.com/araujolimadvogados/" target="_blank" rel="noopener">
-      <span class="nota__deco" aria-hidden="true"><i class="forma forma--q"></i><i class="forma forma--a"></i></span>
+      <span class="nota__deco" aria-hidden="true"><i class="forma forma--q"></i><i class="forma forma--r"></i></span>
       <span class="nota__tema">Acordo de sócios</span>
       <strong>Transformar seu melhor funcionário em sócio <em>pode virar um processo trabalhista.</em></strong>
       <span class="nota__pe">Instagram</span>
@@ -509,7 +513,7 @@
       <span class="nota__pe">Fazer o teste</span>
     </a>
     <a class="nota nota--escura" href="https://www.instagram.com/araujolimadvogados/" target="_blank" rel="noopener">
-      <span class="nota__deco" aria-hidden="true"><i class="forma forma--a"></i><i class="forma forma--q"></i></span>
+      <span class="nota__deco" aria-hidden="true"><i class="forma forma--r"></i><i class="forma forma--q"></i></span>
       <span class="nota__tema">Em resumo</span>
       <strong>Fraude bancária é uma <em>corrida contra a fatura.</em></strong>
       <span class="nota__pe">Instagram</span>
@@ -602,18 +606,51 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
 
-    <div class="modal__topo">
-      <p class="modal__marca" id="modal-titulo">Conversa inicial</p>
-      <div class="modal__passos" aria-hidden="true">
-        <span class="mp is-on" data-f="qtl"></span><span class="mp" data-f="circ"></span><span class="mp" data-f="leafa"></span><span class="mp" data-f="arch"></span>
-      </div>
+    <aside class="linha" aria-label="Andamento da conversa">
+      <p class="linha__marca" id="modal-titulo">Conversa inicial</p>
+      <p class="linha__sub">Quatro perguntas rápidas. No fim, a mensagem fica pronta para enviar no WhatsApp do escritório.</p>
+      <ol class="linha__lista" id="linha">
+        <li class="no-l" data-no="1">
+          <button type="button" class="no-l__btn" data-ir="1" disabled>
+            <span class="no-l__marca" data-f="qtl" aria-hidden="true"></span>
+            <span class="no-l__txt"><span class="no-l__rot">Quem fala</span><span class="no-l__resp" data-resp="perfil"></span></span>
+          </button>
+        </li>
+        <li class="no-l" data-no="2">
+          <button type="button" class="no-l__btn" data-ir="2" disabled>
+            <span class="no-l__marca" data-f="circ" aria-hidden="true"></span>
+            <span class="no-l__txt"><span class="no-l__rot">Assunto</span><span class="no-l__resp" data-resp="area"></span></span>
+          </button>
+        </li>
+        <li class="no-l" data-no="3">
+          <button type="button" class="no-l__btn" data-ir="3" disabled>
+            <span class="no-l__marca" data-f="leafa" aria-hidden="true"></span>
+            <span class="no-l__txt"><span class="no-l__rot">Momento do caso</span><span class="no-l__resp" data-resp="momento"></span></span>
+          </button>
+        </li>
+        <li class="no-l" data-no="4">
+          <button type="button" class="no-l__btn" data-ir="4" disabled>
+            <span class="no-l__marca" data-f="qbr" aria-hidden="true"></span>
+            <span class="no-l__txt"><span class="no-l__rot">Contato</span><span class="no-l__resp" data-resp="contato"></span></span>
+          </button>
+        </li>
+        <li class="no-l no-l--wpp" data-no="5">
+          <span class="no-l__btn">
+            <span class="no-l__marca" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wpp"/></svg></span>
+            <span class="no-l__txt"><span class="no-l__rot">WhatsApp</span><span class="no-l__resp no-l__resp--fixa">Mensagem pronta para enviar</span></span>
+          </span>
+        </li>
+      </ol>
+      <p class="linha__depois">Depois de enviar, a equipe continua a conversa com você pelo WhatsApp.</p>
+    </aside>
+
+    <div class="modal__corpo">
       <p class="modal__etapa" id="modal-etapa" aria-live="polite">Pergunta 1 de 4</p>
-    </div>
 
     <form class="form" id="form-wpp" novalidate>
       <fieldset class="etapa is-on" data-etapa="1">
         <legend>Quem está falando com a gente?</legend>
-        <div class="opcoes">
+        <div class="opcoes opcoes--ladrilhos">
           <label class="opcao"><input type="radio" name="perfil" value="Empresa ou empresário(a)"><span><i class="forma forma--s"></i>Empresa ou empresário(a)</span></label>
           <label class="opcao"><input type="radio" name="perfil" value="Sócio(a) ou administrador(a)"><span><i class="forma forma--q"></i>Sócio(a) ou administrador(a)</span></label>
           <label class="opcao"><input type="radio" name="perfil" value="Pessoa física"><span><i class="forma forma--c"></i>Pessoa física</span></label>
@@ -639,7 +676,7 @@
 
       <fieldset class="etapa" data-etapa="3">
         <legend>Em que momento está a situação?</legend>
-        <div class="opcoes">
+        <div class="opcoes opcoes--ladrilhos">
           <label class="opcao"><input type="radio" name="momento" value="Quero prevenir um problema"><span><i class="forma forma--c"></i>Quero prevenir um problema</span></label>
           <label class="opcao"><input type="radio" name="momento" value="Já existe um conflito, sem processo"><span><i class="forma forma--f"></i>Já existe um conflito, sem processo</span></label>
           <label class="opcao"><input type="radio" name="momento" value="Há processo ou investigação em andamento"><span><i class="forma forma--q"></i>Há processo ou investigação em andamento</span></label>
@@ -683,6 +720,7 @@
         </a>
         <button class="btn btn--linha" type="button" id="sucesso-refazer">Refazer o formulário</button>
       </div>
+    </div>
     </div>
   </div>
 </div>
